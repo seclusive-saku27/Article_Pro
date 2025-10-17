@@ -1,0 +1,67 @@
+{% extends 'main.html' %}
+
+{% block content %}
+
+<div class="read-container">
+  <h1>📖 All Articles</h1>
+
+  <div>
+    <h3>Search Operation</h3>
+    <form>
+      <input type="text" placeholder="Search...." name="q" value="{{ search | default:''}}">
+      <button type="submit">Submit</button>
+    </form>
+  </div> 
+  
+  <!-- Why we need defaut???
+  def add(a=0,b=0,c=0,d=0):
+    print(a,b,c,d)
+  add(10,20,30) -->
+
+  <button class="add-btn glow-button">
+    ➕ <a href="{% url 'home' %}">Add New Article</a>
+  </button>
+
+  <ul class="article-list">
+  {% if data %}
+    {% for i in data %}
+      <li class="article-item">
+        🆔 <strong>ID:</strong> {{ i.id }} <br>
+        📝 <strong>Title:</strong> {{ i.title }} <br>
+        ✍️ <strong>Author:</strong> {{ i.author_name }} <br>
+        📄 <strong>Description:</strong> {{ i.desc }} <br>
+        📃 <strong>Page:</strong> {{ i.page_no }} <br>
+
+        <div class="btn-group">
+          <button class="edit-btn glow-button">
+            ✏️ <a href="{% url 'update' i.id %}">Edit</a>
+          </button>
+          <button class="delete-btn glow-button">
+            🗑️ <a href="{% url 'delete' i.id %}">Delete</a>
+          </button>
+        </div>
+      </li>
+    {% endfor %}
+  {% else %}
+      <p class="no-articles">🚫 No Articles Found</p>
+
+  {% endif %}
+  </ul>
+
+  
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const buttons = document.querySelectorAll('.glow-button');
+    buttons.forEach(btn => {
+      btn.addEventListener('mouseover', () => {
+        btn.classList.add('glow');
+      });
+      btn.addEventListener('mouseout', () => {
+        btn.classList.remove('glow');
+      });
+    });
+  });
+</script>
+{% endblock %}

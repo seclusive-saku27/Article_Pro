@@ -1,0 +1,45 @@
+{% extends 'main.html' %}
+
+{% block content %}
+
+<div class="form-container">
+  <h1>🛠️ Update Article</h1>
+
+  <form method="POST">
+      {% csrf_token %}
+
+      <label>📌 Title:</label>
+      <input type="text" name="title" value="{{ data.title }}" required> <br><br>
+
+      <label>✍️ Author Name:</label>
+      <input type="text" name="author_name" value="{{ data.author_name }}" required> <br><br>
+
+      <label>📝 Description:</label>
+      <input type="text" name="desc" value="{{ data.desc }}" required> <br><br>
+
+      <label>📄 Page No:</label>
+      <input type="number" name="page_no" value="{{ data.page_no }}" required> <br><br>
+
+      <button type="submit" class="submit-button glow-button">🔄 Update</button>
+  </form>
+
+  <br><br>
+  <button class="back-btn glow-button">
+    🔙 <a href="{% url 'read' %}">Back</a>
+  </button>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const buttons = document.querySelectorAll('.glow-button');
+    buttons.forEach(btn => {
+      btn.addEventListener('mouseover', () => {
+        btn.classList.add('glow');
+      });
+      btn.addEventListener('mouseout', () => {
+        btn.classList.remove('glow');
+      });
+    });
+  });
+</script>
+{% endblock %}

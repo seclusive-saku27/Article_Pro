@@ -1,0 +1,32 @@
+{% extends 'main.html' %}
+
+{% block content %}
+
+<div class="delete-container">
+  <h1>⚠️ Are you sure you want to delete <span class="highlight">{{ data.title }}</span> 😒😢?</h1>
+
+  <form method="POST">
+      {% csrf_token %}
+      <button type="submit" class="delete-btn glow-button">🗑️ Yes, Delete</button>
+  </form>
+
+  <br><br>
+  <button class="cancel-btn glow-button">
+    ❌ <a href="{% url 'read' %}">Cancel</a>
+  </button>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const buttons = document.querySelectorAll('.glow-button');
+    buttons.forEach(btn => {
+      btn.addEventListener('mouseover', () => {
+        btn.classList.add('glow');
+      });
+      btn.addEventListener('mouseout', () => {
+        btn.classList.remove('glow');
+      });
+    });
+  });
+</script>
+{% endblock %}
